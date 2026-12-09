@@ -320,8 +320,8 @@ export default function AdminModal({
         {/* Encabezado */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <ShieldCheck size={20} color="#F43F5E" />
-            <h2 style={{ fontSize: "1.25rem", color: "#FFFFFF" }}>Panel de Administración</h2>
+            <ShieldCheck size={20} color="#A81822" />
+            <h2 style={{ fontSize: "1.25rem", color: "var(--color-primary)" }}>Panel de Administración</h2>
           </div>
           <button
             type="button"
@@ -378,7 +378,7 @@ export default function AdminModal({
             {/* Estado actual & Compartir */}
             <div
               style={{
-                background: "rgba(255,255,255,0.03)",
+                background: "rgba(197, 155, 56, 0.08)",
                 padding: "1rem",
                 borderRadius: "var(--radius-md)",
                 border: "1px solid var(--color-border)",
@@ -387,7 +387,7 @@ export default function AdminModal({
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
                 <span style={{ fontSize: "0.82rem", color: "var(--color-text-subtle)" }}>Estado actual:</span>
-                <span style={{ fontWeight: 600, color: "#F8FAFC", fontSize: "0.85rem" }}>
+                <span style={{ fontWeight: 700, color: "var(--color-primary)", fontSize: "0.85rem" }}>
                   {currentState}
                 </span>
               </div>
@@ -398,7 +398,7 @@ export default function AdminModal({
                 className="btn-secondary"
                 style={{ fontSize: "0.85rem", padding: "0.55rem" }}
               >
-                {copiedLink ? <Check size={15} color="#34D399" /> : <Share2 size={15} />}
+                {copiedLink ? <Check size={15} color="#1B4332" /> : <Share2 size={15} />}
                 <span>{copiedLink ? "Enlace copiado" : "Copiar enlace de acceso público"}</span>
               </button>
             </div>
@@ -415,7 +415,7 @@ export default function AdminModal({
                   onClick={() => handleUpdateState("READY")}
                   className="btn-primary"
                   disabled={loading || participants.length < 2}
-                  style={{ background: "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)", color: "#0F172A" }}
+                  style={{ background: "linear-gradient(135deg, #C59B38 0%, #9E7A22 100%)", color: "#FFFFFF" }}
                 >
                   <Sparkles size={16} />
                   <span>Cerrar Registro y Pasar a «LISTO» ({participants.length})</span>
@@ -460,17 +460,17 @@ export default function AdminModal({
                   ) : (
                     <div
                       style={{
-                        background: "rgba(159, 18, 57, 0.15)",
-                        border: "1px solid rgba(225, 29, 72, 0.35)",
+                        background: "rgba(168, 24, 34, 0.08)",
+                        border: "1px solid rgba(168, 24, 34, 0.3)",
                         padding: "1rem",
                         borderRadius: "var(--radius-md)",
                         textAlign: "center",
                       }}
                     >
-                      <p style={{ color: "#FFFFFF", fontWeight: 600, fontSize: "0.9rem", marginBottom: "0.3rem" }}>
+                      <p style={{ color: "var(--color-primary)", fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.3rem" }}>
                         Confirmar reinicio de sorteo
                       </p>
-                      <p style={{ color: "#FDA4AF", fontSize: "0.8rem", marginBottom: "0.85rem" }}>
+                      <p style={{ color: "var(--color-text-muted)", fontSize: "0.8rem", marginBottom: "0.85rem" }}>
                         Esta acción eliminará las asignaciones generadas y devolverá el sorteo a la fase de registro.
                       </p>
                       <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -486,7 +486,7 @@ export default function AdminModal({
                           type="button"
                           onClick={handleResetDraw}
                           className="btn-primary"
-                          style={{ flex: 1, background: "#BE123C" }}
+                          style={{ flex: 1 }}
                           disabled={loading}
                         >
                           {loading ? "Reiniciando..." : "Confirmar"}
@@ -537,15 +537,15 @@ export default function AdminModal({
                           alignItems: "center",
                           gap: "0.6rem",
                           padding: "0.6rem 0.8rem",
-                          background: "rgba(217, 119, 6, 0.08)",
-                          border: "1px solid rgba(245, 158, 11, 0.2)",
+                          background: "rgba(197, 155, 56, 0.1)",
+                          border: "1px solid rgba(197, 155, 56, 0.35)",
                           borderRadius: "var(--radius-sm)",
                           fontSize: "0.85rem",
                         }}
                       >
-                        <span style={{ color: "#FFFFFF", fontWeight: 600 }}>{a.giver.name}</span>
-                        <Gift size={14} color="#F59E0B" style={{ flexShrink: 0 }} />
-                        <span style={{ color: "#FFFFFF", fontWeight: 600 }}>{a.receiver.name}</span>
+                        <span style={{ color: "var(--color-text-main)", fontWeight: 600 }}>{a.giver.name}</span>
+                        <Gift size={14} color="#A81822" style={{ flexShrink: 0 }} />
+                        <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>{a.receiver.name}</span>
                       </div>
                     ))}
                   </div>
@@ -556,7 +556,7 @@ export default function AdminModal({
             {/* Participantes */}
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem", flexWrap: "wrap", gap: "0.4rem" }}>
-                <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "#FFFFFF" }}>
+                <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-text-main)" }}>
                   Participantes ({filteredParticipants.length}
                   {searchQuery.trim() ? ` de ${participants.length}` : ""})
                 </span>
@@ -591,17 +591,17 @@ export default function AdminModal({
                       key={p.id}
                       style={{
                         padding: "0.75rem 0.9rem",
-                        background: "rgba(0,0,0,0.3)",
+                        background: "#FFFFFF",
                         borderRadius: "var(--radius-sm)",
-                        border: "1px solid rgba(255,255,255,0.04)",
+                        border: "1px solid var(--color-border)",
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap" }}>
                         <div style={{ minWidth: 0 }}>
-                          <p style={{ fontWeight: 600, color: "#FFFFFF", fontSize: "0.92rem" }}>
+                          <p style={{ fontWeight: 600, color: "var(--color-text-main)", fontSize: "0.92rem" }}>
                             {p.name}
                           </p>
-                          <p style={{ fontSize: "0.78rem", color: "var(--color-accent-light)", wordBreak: "break-all" }}>
+                          <p style={{ fontSize: "0.78rem", color: "var(--color-gold-dark)", wordBreak: "break-all" }}>
                             {p.email}
                           </p>
                           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "0.3rem" }}>
@@ -621,8 +621,8 @@ export default function AdminModal({
                             style={{
                               fontSize: "0.72rem",
                               fontWeight: 600,
-                              color: p.drawCompleted ? "#34D399" : "var(--color-text-subtle)",
-                              background: p.drawCompleted ? "rgba(52, 211, 153, 0.1)" : "rgba(255,255,255,0.04)",
+                              color: p.drawCompleted ? "#1B4332" : "var(--color-text-subtle)",
+                              background: p.drawCompleted ? "rgba(27, 67, 50, 0.1)" : "rgba(197, 155, 56, 0.1)",
                               padding: "0.2rem 0.5rem",
                               borderRadius: "999px",
                               whiteSpace: "nowrap",
@@ -637,7 +637,7 @@ export default function AdminModal({
                             style={{
                               background: "none",
                               border: "none",
-                              color: "#FBBF24",
+                              color: "#9E7A22",
                               cursor: "pointer",
                               padding: "4px",
                             }}
@@ -653,7 +653,7 @@ export default function AdminModal({
                               style={{
                                 background: "none",
                                 border: "none",
-                                color: "#FDA4AF",
+                                color: "#A81822",
                                 cursor: "pointer",
                                 padding: "4px",
                               }}
@@ -671,7 +671,7 @@ export default function AdminModal({
                             marginTop: "0.5rem",
                             fontSize: "0.78rem",
                             color: "var(--color-text-muted)",
-                            background: "rgba(255,255,255,0.02)",
+                            background: "rgba(197, 155, 56, 0.08)",
                             padding: "0.4rem 0.6rem",
                             borderRadius: "4px",
                           }}

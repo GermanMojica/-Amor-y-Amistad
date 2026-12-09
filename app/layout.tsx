@@ -1,28 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import AmbientParticles from "@/components/AmbientParticles";
+import ChristmasGarland from "@/components/ChristmasGarland";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://sorteo-amigo-secreto.vercel.app"),
-  title: "Sorteo de Amigo Secreto",
-  description: "Descubre a quién te corresponde en el sorteo de Amigo Secreto y sus sugerencias de regalo.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://sorteo-fin-de-ano.vercel.app"),
+  title: "Sorteo Fin de Año · Tecnoparque",
+  description: "Fiesta de Fin de Año Tecnoparque — Descubre a quién te corresponde en el intercambio de regalos.",
   openGraph: {
-    title: "Sorteo de Amigo Secreto",
-    description: "Descubre a quién te corresponde en el sorteo y sus sugerencias de regalo.",
+    title: "Sorteo Fin de Año · Tecnoparque",
+    description: "Fiesta de Fin de Año Tecnoparque — Intercambio de regalos.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Sorteo de Amigo Secreto",
+        alt: "Sorteo Fin de Año Tecnoparque",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sorteo de Amigo Secreto",
-    description: "Descubre a quién te corresponde en el sorteo y sus sugerencias de regalo.",
+    title: "Sorteo Fin de Año · Tecnoparque",
+    description: "Fiesta de Fin de Año Tecnoparque — Intercambio de regalos.",
     images: ["/og-image.jpg"],
   },
   icons: {
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#090D14",
+  themeColor: "#FAF5EB",
 };
 
 export default function RootLayout({
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body>
         <div className="ambient-bg" />
         <AmbientParticles />
+        <ChristmasGarland />
         <main className="app-container">{children}</main>
       </body>
     </html>

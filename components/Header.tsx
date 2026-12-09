@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Lock, UserPlus, Clock, Sparkles, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 interface HeaderProps {
   state: "REGISTRATION" | "READY" | "DRAWING" | "FINISHED";
@@ -46,7 +47,7 @@ export default function Header({
         return {
           className: "brand-badge",
           icon: null,
-          text: "Amigo Secreto",
+          text: "Fin de Año · Tecnoparque",
         };
     }
   };
@@ -54,21 +55,38 @@ export default function Header({
   const badge = getBadgeInfo();
 
   return (
-    <header className="header-bar">
-      <div className={badge.className}>
-        {badge.icon}
-        <span>{badge.text}</span>
-      </div>
+    <motion.header
+      className="header-bar"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${state}-${participantCount}-${revealedCount}`}
+          className={badge.className}
+          initial={{ opacity: 0, y: -4, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 4, scale: 0.97 }}
+          transition={{ duration: 0.22 }}
+        >
+          {badge.icon}
+          <span>{badge.text}</span>
+        </motion.div>
+      </AnimatePresence>
 
-      <button
+      <motion.button
         type="button"
         onClick={onOpenAdmin}
         className="btn-icon"
         title="Panel de administración"
         aria-label="Acceso Organizador"
+        whileHover={{ scale: 1.08, rotate: -6 }}
+        whileTap={{ scale: 0.92 }}
+        transition={{ type: "spring", stiffness: 400, damping: 18 }}
       >
         <Lock size={15} />
-      </button>
-    </header>
+      </motion.button>
+    </motion.header>
   );
 }

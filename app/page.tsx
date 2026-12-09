@@ -8,6 +8,7 @@ import DrawingView from "@/components/DrawingView";
 import FinishedView from "@/components/FinishedView";
 import AdminModal from "@/components/AdminModal";
 import { Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 type EventState = "REGISTRATION" | "READY" | "DRAWING" | "FINISHED";
 
@@ -36,14 +37,15 @@ export default function HomePage() {
 
   useEffect(() => {
     fetchState();
-    // Sondeo suave cada 10 segundos para mantener sincronizados a los participantes
     const interval = setInterval(fetchState, 10000);
     return () => clearInterval(interval);
   }, [fetchState]);
 
   if (loading) {
     return (
-      <div
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         style={{
           display: "flex",
           flexDirection: "column",
@@ -53,25 +55,16 @@ export default function HomePage() {
           gap: "1rem",
         }}
       >
-        <Loader2
-          size={36}
-          color="#E11D48"
-          style={{ animation: "spin 1s linear infinite" }}
-        />
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+        >
+          <Loader2 size={36} color="#A81822" />
+        </motion.div>
         <p style={{ color: "var(--color-text-muted)", fontSize: "0.95rem" }}>
           Cargando sorteo...
         </p>
-        <style jsx>{`
-          @keyframes spin {
-            from {
-              transform: rotate(0deg);
-            }
-            to {
-              transform: rotate(360deg);
-            }
-          }
-        `}</style>
-      </div>
+      </motion.div>
     );
   }
 
@@ -84,24 +77,34 @@ export default function HomePage() {
         onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
-      {state === "REGISTRATION" && (
-        <RegistrationView
-          participantCount={participantCount}
-          onParticipantRegistered={fetchState}
-        />
-      )}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={state}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -14 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+        >
+          {state === "REGISTRATION" && (
+            <RegistrationView
+              participantCount={participantCount}
+              onParticipantRegistered={fetchState}
+            />
+          )}
 
-      {state === "READY" && (
-        <ReadyView participantCount={participantCount} />
-      )}
+          {state === "READY" && (
+            <ReadyView participantCount={participantCount} />
+          )}
 
-      {state === "DRAWING" && (
-        <DrawingView onRevealed={fetchState} />
-      )}
+          {state === "DRAWING" && (
+            <DrawingView onRevealed={fetchState} />
+          )}
 
-      {state === "FINISHED" && (
-        <FinishedView participantCount={participantCount} />
-      )}
+          {state === "FINISHED" && (
+            <FinishedView participantCount={participantCount} />
+          )}
+        </motion.div>
+      </AnimatePresence>
 
       <AdminModal
         isOpen={isAdminOpen}
